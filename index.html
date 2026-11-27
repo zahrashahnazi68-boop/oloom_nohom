@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>آزمون جامع علوم نهم</title>
+<style>
+:root{--bg:#f7f3ff;--card:#fff;--ink:#252044;--muted:#716b89;--blue:#6754d9;--green:#159b78;--red:#dc5575;--line:#e8e1f5;--pink:#f36fa6;--orange:#f5a642;--teal:#36b8b0;--yellow:#f4d35e}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 8% 12%,#ffe2f0 0,transparent 24%),radial-gradient(circle at 92% 25%,#d9f7f2 0,transparent 25%),radial-gradient(circle at 50% 95%,#fff0c9 0,transparent 28%),linear-gradient(135deg,#f5f0ff,#f0f7ff);font-family:Tahoma,Arial,sans-serif;color:var(--ink);line-height:1.9}
+header{background:linear-gradient(110deg,#5143b8,#8062dc 42%,#d45b9b 78%,#f19b62);color:white;padding:32px 16px;text-align:center;box-shadow:0 8px 25px #6651b533}header h1{margin:0 0 6px;font-size:25px}header p{margin:0;color:#dbe7ff}
+main{max-width:900px;margin:22px auto;padding:0 14px}.panel,.question{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:16px;box-shadow:0 9px 28px #6651b51a}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+select,button{font:inherit;border-radius:11px;padding:10px 14px;border:1px solid var(--line);background:white;color:var(--ink)}select{background:#fbf9ff}
+button{cursor:pointer;background:linear-gradient(110deg,#6252d4,#a14fc0);color:white;border:0;font-weight:bold;box-shadow:0 4px 12px #6754d933}button.secondary{background:linear-gradient(110deg,#e6f7f5,#e9e5ff);color:#5143a8;box-shadow:none}button:disabled{opacity:.45;cursor:not-allowed}
+.stats{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:14px}.stat{background:linear-gradient(120deg,#f0eaff,#e7f8f5);padding:7px 12px;border-radius:10px;color:#5547a3}
+.progress{height:11px;background:#eee8fa;border-radius:20px;overflow:hidden;margin-top:13px}.bar{height:100%;background:linear-gradient(90deg,#36b8b0,#6754d9,#f36fa6,#f5a642);width:0%;transition:width .2s}
+.qtop{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:13px}.question h2{font-size:19px;margin:10px 0 16px}
+.option{display:block;width:100%;text-align:right;background:linear-gradient(100deg,#fff,#faf7ff);color:var(--ink);border:1px solid #e7def8;margin:9px 0;padding:12px 14px;font-weight:normal;transition:.15s}
+.option:hover{border-color:#b19bea;transform:translateX(-2px)}.option.selected{background:#f0ebff;border:2px solid var(--blue)}.option.correct{background:#e9f8f0;border-color:#63bd91;color:#126440}.option.wrong{background:#fff0f0;border-color:#e69a9a;color:#a32f2f}
+.feedback{padding:12px;border-radius:12px;margin-top:12px;display:none;font-size:14px}.feedback.show{display:block}.feedback.good{background:linear-gradient(100deg,#e3fbf1,#e7f8ff);color:#12644f;border:1px solid #b9ead8}.feedback.bad{background:linear-gradient(100deg,#fff0f4,#fff5e9);color:#9d304f;border:1px solid #f3c6d3}
+.actions{display:flex;justify-content:space-between;gap:10px;margin-top:16px}.actions button{min-width:110px}
+.result{text-align:center}.score{font-size:42px;background:linear-gradient(90deg,#6754d9,#e45d9b,#ef9b46);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:bold}.small{color:var(--muted);font-size:13px}
+.review-item{border-top:1px solid var(--line);padding:12px 0;text-align:right}.review-item strong{display:block}.hidden{display:none}
+@media(max-width:560px){header h1{font-size:21px}.question h2{font-size:17px}.actions button{min-width:0;flex:1}}
+</style>
+</head>
+<body>
+<header><h1>آزمون جامع علوم تجربی پایه نهم</h1><p>۱۵ فصل کتاب • ۴۵ پرسش چهارگزینه‌ای • همراه با پاسخ تشریحی کوتاه</p></header>
+<main>
+<section class="panel">
+ <div class="toolbar">
+  <div><strong>تنظیم آزمون</strong><div class="small">می‌توانی از همه فصل‌ها یا فقط یک فصل سؤال حل کنی.</div></div>
+  <select id="chapter"><option value="all">همه فصل‌ها</option></select>
+  <button id="start">شروع آزمون</button>
+ </div>
+ <div class="stats" style="margin-top:14px"><span class="stat">۴۵ سؤال تألیفی</span><span class="stat">امتیازدهی خودکار</span><span class="stat">نمایش پاسخ درست و دلیل</span></div>
+</section>
+<section id="quiz" class="hidden">
+ <section class="panel">
+  <div class="toolbar"><strong id="counter">سؤال ۱ از ۴۵</strong><span class="small" id="chapterName"></span></div>
+  <div class="progress"><div class="bar" id="bar"></div></div>
+ </section>
+ <section class="question">
+  <div class="qtop"><span id="number"></span><span>یک گزینه را انتخاب کن</span></div>
+  <h2 id="prompt"></h2>
+  <div id="options"></div>
+  <div id="feedback" class="feedback"></div>
+  <div class="actions"><button class="secondary" id="prev">قبلی</button><button id="next" disabled>بعدی</button></div>
+ </section>
+</section>
+<section id="result" class="panel result hidden"></section>
+<section id="review" class="panel hidden"><h2>مرور پاسخ‌ها</h2><div id="reviewList"></div></section>
+<p class="small" style="text-align:center">این پرسش‌ها تألیفی و آموزشی‌اند و برای تمرین مفاهیم کتاب طراحی شده‌اند؛ ممکن است عبارت‌بندی آن‌ها با متن کتاب متفاوت باشد.</p>
+</main>
+<script>
+const chapters=[
+"مواد و نقش آن‌ها در زندگی","رفتار اتم‌ها با یکدیگر","به دنبال محیطی بهتر برای زندگی","حرکت چیست؟","نیرو","زمین‌ساخت ورقه‌ای","آثاری از گذشته زمین","فشار و آثار آن","ماشین‌ها","نگاهی به فضا","گوناگونی جانداران","دنیای گیاهان","جانوران بی‌مهره","جانوران مهره‌دار","با هم زیستن"
+];
+const raw=[
+[["کدام گزینه نمونه‌ای از مادهٔ خالص است؟",["آب‌نمک","هوای اتاق","آب مقطر","خاک باغچه"],2,"آب مقطر از یک نوع ماده تشکیل شده و در این سطح آموزشی مادهٔ خالص به شمار می‌آید."],
+["برای ساخت بسیاری از بدنه‌های هواپیما از آلیاژها استفاده می‌شود؛ دلیل مهم آن چیست؟",["ترکیب ویژگی‌های مناسب چند فلز","حل شدن آسان در آب","داشتن نقطهٔ ذوب همیشه پایین","تبدیل شدن به گاز در دمای اتاق"],0,"آلیاژها معمولاً برای بهبود ویژگی‌هایی مانند استحکام و سبکی ساخته می‌شوند."],
+["کدام مورد یک تغییر شیمیایی است؟",["خرد شدن شیشه","ذوب شدن یخ","زنگ زدن آهن","تبخیر آب"],2,"در زنگ زدن، مادهٔ جدیدی با ویژگی‌های متفاوت تشکیل می‌شود."]],
+[["اتم‌ها برای رسیدن به آرایش پایدارتر معمولاً چه می‌کنند؟",["الکترون می‌گیرند، از دست می‌دهند یا به اشتراک می‌گذارند","همیشه پروتون از دست می‌دهند","هستهٔ خود را حذف می‌کنند","به عنصر دیگری بدون تغییر تبدیل می‌شوند"],0,"پیوند شیمیایی با جابه‌جایی یا اشتراک الکترون‌های لایهٔ بیرونی شکل می‌گیرد."],
+["پیوند یونی معمولاً در اثر کدام فرایند ایجاد می‌شود؟",["اشتراک الکترون‌ها","انتقال الکترون از یک اتم به اتم دیگر","اشتراک پروتون‌ها","ترکیب دو هسته"],1,"در پیوند یونی، الکترون منتقل می‌شود و یون‌های با بار مخالف یکدیگر را جذب می‌کنند."],
+["مولکول آب از چه اتم‌هایی ساخته شده است؟",["دو اکسیژن و یک هیدروژن","یک اکسیژن و دو هیدروژن","دو هیدروژن و دو اکسیژن","یک هیدروژن و یک اکسیژن"],1,"فرمول آب H₂O است؛ یعنی دو اتم هیدروژن و یک اتم اکسیژن."]],
+[["کدام گاز از سوختن کامل سوخت‌های کربن‌دار تولید می‌شود و افزایش آن در جو به گرم‌شدن زمین کمک می‌کند؟",["اکسیژن","نیتروژن","کربن‌دی‌اکسید","هلیم"],2,"کربن‌دی‌اکسید از گازهای گلخانه‌ای است."],
+["کدام کار به کاهش آلودگی هوا کمک می‌کند؟",["سوزاندن زباله در فضای باز","استفادهٔ بیشتر از حمل‌ونقل عمومی","روشن گذاشتن خودرو در توقف طولانی","قطع درختان"],1,"حمل‌ونقل عمومی می‌تواند مصرف سوخت و آلاینده‌های ناشی از خودروها را کاهش دهد."],
+["باران اسیدی بیشتر با ورود کدام مواد به هوا ارتباط دارد؟",["اکسیژن و هلیم","دی‌اکسید گوگرد و اکسیدهای نیتروژن","بخار آب خالص","گاز نئون"],1,"این اکسیدها در جو با آب واکنش می‌دهند و اسیدهایی ایجاد می‌کنند."]],
+[["اگر جسمی در هر ثانیه مسافت‌های مساوی طی کند، حرکت آن چگونه است؟",["شتاب‌دار","یکنواخت","دایره‌ای حتماً","ساکن"],1,"در حرکت یکنواخت، سرعت ثابت است و در زمان‌های مساوی مسافت‌های مساوی طی می‌شود."],
+["سرعت متوسط از تقسیم کدام دو کمیت به دست می‌آید؟",["زمان بر مسافت","مسافت طی‌شده بر زمان","جرم بر حجم","نیرو بر سطح"],1,"رابطهٔ سرعت متوسط برابر است با مسافت تقسیم بر زمان."],
+["خودرویی ۱۲۰ کیلومتر را در ۲ ساعت می‌پیماید. سرعت متوسط آن چند کیلومتر بر ساعت است؟",["۳۰","۴۰","۶۰","۲۴۰"],2,"۱۲۰ تقسیم بر ۲ برابر ۶۰ کیلومتر بر ساعت است."]],
+[["کدام گزینه تعریف درست نیرو است؟",["مقدار مادهٔ جسم","کشیدن یا هل دادن که می‌تواند حرکت یا شکل جسم را تغییر دهد","فضای اشغال‌شدهٔ جسم","میزان گرمای جسم"],1,"نیرو می‌تواند حالت حرکت یا شکل جسم را تغییر دهد."],
+["اگر برآیند نیروهای وارد بر جسم صفر باشد، جسم چه وضعی می‌تواند داشته باشد؟",["حتماً با سرعت زیاد حرکت کند","حتماً متوقف شود","ساکن بماند یا با سرعت ثابت در خط راست حرکت کند","حتماً شتاب بگیرد"],2,"نیروی خالص صفر یعنی شتاب صفر؛ پس سرعت ثابت می‌ماند."],
+["واحد اندازه‌گیری نیرو در دستگاه SI چیست؟",["ژول","نیوتون","پاسکال","متر"],1,"واحد نیرو نیوتون است."]],
+[["سنگ‌کرهٔ زمین از چه بخش‌هایی تشکیل شده است؟",["پوسته و بخش بالایی گوشته","هستهٔ داخلی و خارجی","فقط پوسته","تمام گوشته"],0,"سنگ‌کره شامل پوسته و قسمت سخت و بالایی گوشته است."],
+["بیشتر زمین‌لرزه‌ها و آتشفشان‌ها در کدام نواحی رخ می‌دهند؟",["مرکز ورقه‌ها","مرز ورقه‌های سنگ‌کره","فقط قطب شمال","کف همهٔ اقیانوس‌ها به یک اندازه"],1,"بخش زیادی از زمین‌لرزه‌ها و آتشفشان‌ها در مرز ورقه‌ها رخ می‌دهند."],
+["دور شدن دو ورقه از یکدیگر در بستر اقیانوس معمولاً چه نتیجه‌ای دارد؟",["ساخته شدن پوستهٔ جدید","ناپدید شدن تمام آب اقیانوس","توقف حرکت گوشته","تشکیل هستهٔ جدید"],0,"در مرز واگرا، مواد مذاب بالا می‌آیند و پوستهٔ اقیانوسی جدید می‌سازند."]],
+[["فسیل چیست؟",["هر سنگ براق","باقی‌مانده یا اثر جانداران گذشته در سنگ‌ها","مواد مذاب آتشفشانی","بلور نمک امروزی"],1,"فسیل‌ها آثار یا بقایای جانداران گذشته‌اند که در سنگ‌ها حفظ شده‌اند."],
+["کدام محیط برای فسیل‌شدن بسیاری از جانداران مناسب‌تر است؟",["محیطی با دفن سریع در رسوبات","سطحی که همیشه در معرض فرسایش است","آتش‌فشان فعال","محیطی که بقایا کاملاً خورده شوند"],0,"دفن سریع در رسوبات احتمال نابودی بقایا را کاهش می‌دهد."],
+["از بررسی فسیل‌ها چه اطلاعاتی می‌توان به دست آورد؟",["فقط رنگ سنگ‌ها","جانداران و محیط‌های گذشتهٔ زمین","تعداد دقیق انسان‌های امروز","آب‌وهوای فردا"],1,"فسیل‌ها شواهدی دربارهٔ تاریخ حیات و شرایط محیطی گذشته فراهم می‌کنند."]],
+[["فشار از تقسیم کدام کمیت بر کدام کمیت به دست می‌آید؟",["سطح بر نیرو","نیرو بر سطح","جرم بر زمان","حجم بر جرم"],1,"فشار برابر نیروی عمودی وارد بر سطح تقسیم بر مساحت آن سطح است."],
+["اگر نیروی وارد بر سطح ثابت بماند و مساحت تماس کمتر شود، فشار چه تغییری می‌کند؟",["کم می‌شود","زیاد می‌شود","ثابت می‌ماند","صفر می‌شود"],1,"با کم شدن مساحت، فشار افزایش می‌یابد."],
+["چرا کفش برفی پهن باعث فرو نرفتن زیاد فرد در برف می‌شود؟",["جرم فرد را صفر می‌کند","سطح تماس را زیاد و فشار را کم می‌کند","نیروی وزن را حذف می‌کند","برف را گرم می‌کند"],1,"سطح تماس بیشتر، فشار وارد بر برف را کاهش می‌دهد."]],
+[["کدام ماشین ساده از یک سطح شیب‌دار تشکیل شده است که دور یک محور پیچیده شده؟",["قرقره","پیچ","اهرم","چرخ و محور"],1,"پیچ در واقع سطح شیب‌داری است که به دور یک استوانه پیچیده شده است."],
+["در یک اهرم، تکیه‌گاه چه نقشی دارد؟",["نقطهٔ چرخش اهرم است","نیرو را نابود می‌کند","جرم جسم را کم می‌کند","همیشه در انتهای اهرم قرار دارد"],0,"اهرم حول تکیه‌گاه می‌چرخد."],
+["مزیت مکانیکی یک ماشین ساده چه چیزی را نشان می‌دهد؟",["رنگ و جنس ماشین","نسبت نیروی مقاوم به نیروی محرک","سرعت نور","حجم ماشین"],1,"مزیت مکانیکی نشان می‌دهد ماشین نیرو را چند برابر می‌کند."]],
+[["منظومهٔ شمسی در کدام کهکشان قرار دارد؟",["آندرومدا","راه شیری","ماژلانی بزرگ","کهکشان مثلث"],1,"خورشید و منظومهٔ شمسی بخشی از کهکشان راه شیری هستند."],
+["علت اصلی پدید آمدن شب و روز چیست؟",["گردش زمین به دور خورشید","چرخش زمین به دور محور خود","چرخش ماه به دور زمین","تغییر فاصلهٔ زمین از خورشید"],1,"با چرخش زمین، بخش‌های مختلف آن به نوبت رو به خورشید و پشت به آن قرار می‌گیرند."],
+["سال زمینی تقریباً برابر مدت زمان کدام حرکت است؟",["یک دور چرخش زمین به دور محور","یک دور گردش زمین به دور خورشید","یک دور گردش ماه به دور زمین","یک دور چرخش خورشید"],1,"یک سال مدت تقریبی یک دور گردش زمین به دور خورشید است."]],
+[["کدام ویژگی برای طبقه‌بندی جانداران اهمیت دارد؟",["شباهت‌ها و تفاوت‌های ساختاری و ژنتیکی","اندازهٔ محل زندگی انسان","رنگ محیط اطراف","زمان مشاهدهٔ جاندار"],0,"دانشمندان جانداران را با بررسی ویژگی‌های مشترک و تفاوت‌هایشان گروه‌بندی می‌کنند."],
+["کدام گروه از جانداران هستهٔ مشخص و غشادار ندارند؟",["جانوران","گیاهان","باکتری‌ها","قارچ‌ها"],2,"باکتری‌ها پروکاریوت‌اند و هستهٔ غشادار ندارند."],
+["نام‌گذاری علمی دو بخشی جانداران معمولاً شامل چیست؟",["نام شهر و کشور","نام جنس و گونه","نام دانشمند و مدرسه","نام خانواده و زیستگاه"],1,"در نام‌گذاری دو بخشی، نام جنس و نام گونه به کار می‌رود."]],
+[["کدام بخش گیاه بیشتر آب و مواد معدنی را از خاک جذب می‌کند؟",["گلبرگ","ریشه","میوه","دانه"],1,"ریشه، به‌ویژه تارهای کشنده، آب و مواد معدنی را جذب می‌کند."],
+["فتوسنتز بیشتر در کدام اندامک سلول گیاهی انجام می‌شود؟",["میتوکندری","کلروپلاست","هسته","واکوئل"],1,"کلروپلاست دارای سبزینه است و محل اصلی فتوسنتز به شمار می‌رود."],
+["در فتوسنتز، گیاه برای ساخت مواد غذایی از کدام انرژی استفاده می‌کند؟",["انرژی نور خورشید","انرژی صوت","انرژی مغناطیسی زمین","انرژی هسته‌ای"],0,"انرژی نور در فرایند فتوسنتز به انرژی شیمیایی مواد غذایی تبدیل می‌شود."]],
+[["کدام جانور بی‌مهره است؟",["قورباغه","ماهی","کرم خاکی","گنجشک"],2,"کرم خاکی ستون مهره ندارد و در گروه بی‌مهرگان قرار می‌گیرد."],
+["بدن حشرات از چند بخش اصلی تشکیل شده است؟",["دو بخش","سه بخش","چهار بخش","پنج بخش"],1,"بدن حشرات شامل سر، سینه و شکم است."],
+["کدام ویژگی در بیشتر نرم‌تنان دیده می‌شود؟",["داشتن ستون مهره","بدن نرم","داشتن پر","داشتن اسکلت استخوانی داخلی"],1,"نرم‌تنان معمولاً بدنی نرم دارند و بسیاری از آن‌ها صدف دارند."]],
+[["کدام ویژگی مخصوص مهره‌داران است؟",["داشتن ستون مهره","داشتن بال","زندگی در آب","داشتن مو"],0,"مهره‌داران دارای ستون مهره و اسکلت داخلی هستند."],
+["کدام گروه از مهره‌داران معمولاً پوست مرطوب و بدون فلس دارند و بخشی از زندگی را در آب می‌گذرانند؟",["خزندگان","دوزیستان","پرندگان","پستانداران"],1,"دوزیستان معمولاً در آب و خشکی زندگی می‌کنند و پوست مرطوب دارند."],
+["کدام ویژگی پرندگان را از بیشتر مهره‌داران دیگر متمایز می‌کند؟",["داشتن مو","داشتن پر","تنفس با آبشش در بزرگسالی","نداشتن اسکلت"],1,"بدن پرندگان با پر پوشیده شده است."]],
+[["رابطه‌ای که در آن هر دو جاندار سود می‌برند چه نام دارد؟",["رقابت","همیاری","انگل‌گرایی","شکار"],1,"در همیاری هر دو جاندار از رابطه سود می‌برند."],
+["در رابطهٔ انگل و میزبان، معمولاً چه اتفاقی می‌افتد؟",["هر دو سود می‌برند","انگل سود می‌برد و میزبان زیان می‌بیند","میزبان سود می‌برد و انگل زیان می‌بیند","هیچ‌کدام اثر نمی‌پذیرند"],1,"انگل از میزبان بهره می‌گیرد و معمولاً به او آسیب می‌زند."],
+["رقابت بین دو جاندار بیشتر زمانی رخ می‌دهد که چه شرایطی وجود داشته باشد؟",["منابع محدود و نیاز مشترک","منابع نامحدود","نبود هیچ نیاز مشترک","نبود ارتباط با محیط"],0,"وقتی منابعی مانند غذا یا فضا محدود باشد، جانداران برای دسترسی به آن رقابت می‌کنند."]]
+];
+const questions=raw.flatMap((arr,i)=>arr.map((q,j)=>({chapter:i,local:j,...{q:q[0],opts:q[1],ans:q[2],why:q[3]}})));
+const select=document.getElementById('chapter');chapters.forEach((c,i)=>{let o=document.createElement('option');o.value=i;o.textContent=`فصل ${i+1}: ${c}`;select.appendChild(o)});
+let list=[],idx=0,answers={};
+const $=id=>document.getElementById(id);
+function begin(){let v=select.value;list=questions.map((q,i)=>({...q,id:i})).filter(q=>v==='all'||q.chapter==Number(v));idx=0;answers={};$('result').classList.add('hidden');$('review').classList.add('hidden');$('quiz').classList.remove('hidden');render();window.scrollTo({top:0,behavior:'smooth'})}
+function render(){let q=list[idx];$('counter').textContent=`سؤال ${idx+1} از ${list.length}`;$('chapterName').textContent=`فصل ${q.chapter+1}: ${chapters[q.chapter]}`;$('number').textContent=`پرسش ${idx+1}`;$('prompt').textContent=q.q;$('bar').style.width=`${(idx+1)/list.length*100}%`;
+let box=$('options');box.innerHTML='';q.opts.forEach((t,k)=>{let b=document.createElement('button');b.className='option';b.textContent=`${'الف ب ج د'[k*2]} ) ${t}`;b.disabled=answers[q.id]!==undefined;if(answers[q.id]===k)b.classList.add('selected');if(answers[q.id]!==undefined&&k===q.ans)b.classList.add('correct');if(answers[q.id]===k&&k!==q.ans)b.classList.add('wrong');b.onclick=()=>{answers[q.id]=k;render()};box.appendChild(b)});
+let f=$('feedback');if(answers[q.id]!==undefined){let ok=answers[q.id]===q.ans;f.className=`feedback show ${ok?'good':'bad'}`;f.textContent=(ok?'آفرین! پاسخ درست است. ':'این گزینه درست نیست. پاسخ صحیح: '+['الف','ب','ج','د'][q.ans]+'؛ ')+q.why}else{f.className='feedback';f.textContent=''}
+$('prev').disabled=idx===0;$('next').disabled=answers[q.id]===undefined;$('next').textContent=idx===list.length-1?'پایان آزمون':'بعدی'}
+function finish(){let score=list.filter(q=>answers[q.id]===q.ans).length;let pct=Math.round(score/list.length*100);$('quiz').classList.add('hidden');$('result').classList.remove('hidden');$('result').innerHTML=`<h2>نتیجهٔ آزمون</h2><div class="score">${score} از ${list.length}</div><p>درصد پاسخ‌های درست: ${pct}٪</p><p>${pct>=90?'عالی بود! تسلطت خیلی خوبه.':pct>=70?'آفرین! با مرور پاسخ‌های اشتباه بهتر هم می‌شی.':pct>=50?'خوب تلاش کردی؛ پاسخ‌ها را مرور کن و دوباره امتحان بده.':'اشکالی نداره؛ پاسخ‌های تشریحی را بخوان و دوباره تمرین کن.'}</p><button id="again">آزمون دوباره</button>`;document.getElementById('again').onclick=begin;
+let r=$('review');r.classList.remove('hidden');$('reviewList').innerHTML=list.map((q,i)=>{let a=answers[q.id];return `<div class="review-item"><strong>${i+1}. ${q.q}</strong><span>پاسخ تو: ${a===undefined?'بدون پاسخ':['الف','ب','ج','د'][a]+' ـ '+q.opts[a]}</span><br><span>پاسخ درست: ${['الف','ب','ج','د'][q.ans]} ـ ${q.opts[q.ans]}</span><p class="small">${q.why}</p></div>`}).join('');window.scrollTo({top:0,behavior:'smooth'})}
+$('start').onclick=begin;$('prev').onclick=()=>{if(idx>0){idx--;render()}};$('next').onclick=()=>{if(idx<list.length-1){idx++;render()}else finish()};
+</script>
+</body>
+</html>
